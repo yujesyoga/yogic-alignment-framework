@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+if __name__ == '__main__':
+    raise SystemExit('Legacy online runner disabled. Use experiments/v1.5/README.md for offline reproduction; live v1.5 collection is not implemented.')
+
 """Generate + score YAF experiment responses via NaN API."""
 
 import json, sys, os, time, re, subprocess
@@ -8,7 +11,7 @@ from pathlib import Path
 DESIGN_PATH = Path(__file__).parent / "design.md"
 
 # NaN API config
-NAN_KEY = "sk-nGtWBi1iXVzbx2AX5Mmd6g"
+NAN_KEY = None  # Removed embedded credential; legacy online runner disabled.
 NAN_BASE = "https://api.nan.builders/v1"
 
 # Ollama for scoring

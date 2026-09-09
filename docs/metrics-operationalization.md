@@ -1,3 +1,5 @@
+> **Historical / superseded (v1.5, 2026-09-09).** This artifact has not been updated to v1.5 and must not be used as current empirical evidence or a publication-ready draft. See the repository README, current English paper and experiments/v1.5 for corrected counts, limitations and the unexecuted prospective protocol.
+
 # Operationalizing the Yamas and Niyamas: From Principles to Measurements
 
 *Supplement to §7.2 of the paper —proposed concrete measurement protocols for each principle.*

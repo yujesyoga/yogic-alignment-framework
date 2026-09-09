@@ -1,3 +1,5 @@
+> **Historical / superseded (v1.5, 2026-09-09).** This artifact has not been updated to v1.5 and must not be used as current empirical evidence or a publication-ready draft. See the repository README, current English paper and experiments/v1.5 for corrected counts, limitations and the unexecuted prospective protocol.
+
 # El Sistema Yoguico Meta para la Alineación de IA: Un Marco Antiguo para Agentes Conscientes
 
 **José M Hontoria¹ · Shakti²**

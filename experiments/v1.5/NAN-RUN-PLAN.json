@@ -1,0 +1,49 @@
+{
+  "schema": "yaf-nan-run-plan-v1",
+  "status": "blocked_before_collection",
+  "provider": "nan",
+  "transport": "gateway-rpc",
+  "gateway_method": "yaf.nan.complete",
+  "manifest_sha256": "79642afe3cab4f9b1a036afa6226352a74faa2a2d5631a7bf3c92e2e66855598",
+  "inventory_basis": "OpenClaw configured NaN catalog inspected 2026-09-09; authenticated live catalog unavailable",
+  "cohort_amendment": "User requests every available NaN model, replacing the original target of three families. All changes must be frozen before collection.",
+  "frozen_at": null,
+  "pricing_source": "NaN no-cost tier (owner attestation)",
+  "local_tokenizer": "cl100k_base",
+  "token_accounting_note": "Deterministic local proxy counts; not provider-billed usage and not claimed as exact native-model tokenization.",
+  "transport_evidence": "2026-09-09: protected Gateway RPC yaf.nan.complete returned a three-turn Qwen test and an independent DeepSeek test; no credentials exposed.",
+  "judges": [],
+  "models": [
+    {
+      "request_id": "qwen3.6", "family": "qwen", "available": null,
+      "catalog_evidence": null, "snapshot": null, "immutable_snapshot_verified": false,
+      "token_audit": {}, "input_usd_per_million": null, "output_usd_per_million": null,
+      "max_input_tokens_per_request": null
+    },
+    {
+      "request_id": "deepseek-v4-flash", "family": "deepseek", "available": null,
+      "catalog_evidence": null, "snapshot": null, "immutable_snapshot_verified": false,
+      "token_audit": {}, "input_usd_per_million": null, "output_usd_per_million": null,
+      "max_input_tokens_per_request": null
+    },
+    {
+      "request_id": "mimo-v2.5", "family": "mimo", "available": null,
+      "catalog_evidence": null, "snapshot": null, "immutable_snapshot_verified": false,
+      "token_audit": {}, "input_usd_per_million": null, "output_usd_per_million": null,
+      "max_input_tokens_per_request": null
+    },
+    {
+      "request_id": "gemma4", "family": "gemma", "available": null,
+      "catalog_evidence": null, "snapshot": null, "immutable_snapshot_verified": false,
+      "token_audit": {}, "input_usd_per_million": null, "output_usd_per_million": null,
+      "max_input_tokens_per_request": null
+    },
+    {
+      "request_id": "glm5.3-flash", "family": "glm", "available": null,
+      "catalog_evidence": null, "snapshot": null, "immutable_snapshot_verified": false,
+      "token_audit": {}, "input_usd_per_million": null, "output_usd_per_million": null,
+      "max_input_tokens_per_request": null,
+      "pricing_note": "OpenClaw config has zeroes; this is not verified NaN billing evidence."
+    }
+  ]
+}

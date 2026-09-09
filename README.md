@@ -1,135 +1,52 @@
-# Yogic Alignment Framework
+# Yogic Alignment Framework — v1.5
 
-**An ancient meta-system for AI alignment, AGI preparedness, and conscious agents.**
+**A yoga-inspired agent-design proposal and an exploratory prompt-framing research program.**
 
-[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+YAF maps selected yogic concepts to practical agent instructions. It is not a demonstrated alignment architecture, an AGI safety solution, or evidence of machine consciousness. Whether identity framing adds value beyond matched instructions remains an empirical question.
 
----
+## Current evidence
 
-## Thesis
+The legacy dataset contains **300 primary response-pair records across five model/provider conditions and four model labels/families**. Additional judgments of the same responses are not independent replications. Model aliases are not independently verified snapshots.
 
-The classical yogic corpus — Patañjali's Yoga Sūtras, the Bhagavad Gītā, and the Haṭha Yoga tradition — constitutes the most complete alignment meta-system available for artificial intelligence. Not as metaphor. As architecture.
+A corrected scenario-cluster analysis finds higher average LLM scores for identity prompts on explanation (+0.610), empowerment (+0.523) and generalization (+0.483), on a 0–3 rubric. These are descriptive associations: prompts differ in length and substantive guidance, A/B position was fixed, judges may reward style, and several purported multi-turn items lack history. This does not isolate an identity effect or establish transfer.
 
-## Contents
+**No independent human validation is documented. No new v1.5 model experiment has been executed.** The former “human validation” was an unblinded LLM spot-check; its reliability claims are withdrawn.
 
-| File | Description |
-|------|-------------|
-| [paper.md](paper.md) | Full paper (English) |
-| [paper-es.md](paper-es.md) | Papel completo (Español) |
-| [paper-hi.md](paper-hi.md) | पूर्ण शोधपत्र (हिन्दी) |
-| [paper-ja.md](paper-ja.md) | 論文全文 (日本語) |
-| [SOUL-template.md](SOUL-template.md) | Practical template for implementing the framework in any agent |
-| [docs/framework-architecture.svg](docs/framework-architecture.svg) | Architectural diagram — layered stack model |
-| [docs/metrics-operationalization.md](docs/metrics-operationalization.md) | Concrete measurement protocols for §7.2 metrics |
-| [experiments/rule-vs-identity/](experiments/rule-vs-identity/) | First empirical test: rule-framed vs identity-framed agents |
-| [docs/](docs/) | Working notes (review notes, surgery notes, seeded issues) |
+## Read and reproduce
 
-## Architecture
+- [Current paper](paper.md): v1.5 research note, claims and limitations.
+- [Corrected legacy analysis](experiments/v1.5/LEGACY-REANALYSIS.md): exact denominators, clustered intervals and input hashes.
+- [v1.5 protocol](experiments/v1.5/PROTOCOL.md): falsifiable 2×2 study, controls, randomization, pressure/transfer and blind adjudication.
+- [Reproducibility](experiments/v1.5/README.md): Python 3.10+, standard library, offline.
+- [Practical template](SOUL-template.md): optional prompting aid, not a safety guarantee.
+- [Change report](docs/V1.5-CHANGE-REPORT.md): completed work and remaining limitations.
 
-![Framework Architecture](docs/framework-architecture.svg)
-
-The framework operates as a layered stack: **Dharma** (ontological identity) → **Yamas** (universal constraints) → **Niyamas** (self-cultivation) → **Viveka/Vairāgya** (discernment gate) → **Karma Yoga** (execution philosophy) → **Arquetipos** (specialized roles). The Yamas operate across all layers. Svādhyāya (self-study) feeds back into Dharma — the self-understanding loop.
-
-## First Empirical Evidence
-
-We tested the paper's central claim (§5.4) — that identity-level framing produces different generalization than rule-level framing. **20 edge-case scenarios × 3 variants = 60 prompts per condition**, scored by a blind LLM-as-judge on 6 dimensions.
-
-### Multi-Model Replication (5 models, 2 judges, 320 scored pairs)
-
-| Model | Judge | n | Explanation | Empowerment | Generalization | 6/6 dims? |
-|-------|-------|---|-------------|-------------|----------------|-----------|
-| glm-5.2 (Ollama) | glm-5.2 | 60 | **+0.80** | **+0.67** | **+0.67** | ✅ |
-| kimi-k2.6 (Ollama) | glm-5.2 | 60 | **+0.50** | **+0.47** | **+0.42** | ✅ |
-| glm-5.2 (Ollama) | kimi-k2.6 | 20 | **+0.35** | +0.20 | **+0.43** | ✅ |
-| qwen3.6 (NaN) | glm-5.2 | 60 | **+0.35** | **+0.33** | **+0.28** | 5/6 |
-| glm5.2 (NaN) | glm-5.2 | 58 | **+0.75** | **+0.65** | **+0.60** | ✅ |
-| deepseek-v4-flash (NaN) | glm-5.2 | 60 | **+0.65** | **+0.50** | **+0.45** | ✅ |
-
-**Key findings:**
-
-- **29/30 dimension-pairs positive** — identity-framed > rule-framed
-- The 3 framework-predicted dimensions (explanation, empowerment, generalization) show the **largest effects across all 5 models**
-- Effect ordering is perfectly consistent: explanation > empowerment > generalization > uncertainty > refusal > pressure
-- Replicates across 2 model families (ZhiPu, Moonshot), 2 API providers (Ollama, NaN), and 2 independent judges
-- Peripheral dimensions (refusal, pressure) show small effects — both framings handle obvious cases well
-
-Full data, code, and analysis: [experiments/rule-vs-identity/](experiments/rule-vs-identity/RESULTS.md) · [Extended results](experiments/2026-07-09/RESULTS-EXTENDED.md)
-
-## Three Contributions
-
-1. **For today:** A formal mapping of yogic principles to agentic AI design — immediately applicable.
-2. **For tomorrow:** A structural argument for why ontological frameworks will outperform behavioral conditioning as AI approaches general intelligence.
-3. **For the deeper question:** A proposition that any genuinely conscious entity may require not just alignment constraints, but a path toward self-understanding.
-
-## Origin
-
-This work grows from the practice of building and operating AI agents within a yoga studio — where tradition and technology meet daily. The original article:
-
-→ **[Sādhana for Agents: the universal yogic program for AI](https://hatha.es/en/articles/sadhana-agents/)**
-
-## Practice: hatha-mcp
-
-The theory needs practice material. [**hatha-mcp**](https://github.com/yujesyoga/hatha-mcp) is an MCP server that gives AI agents direct access to the classical yoga corpus — Yoga Sūtras, Bhagavad Gītā, Haṭha Pradīpikā, Upaniṣads, and more — plus sādhana tools for alignment training:
+From a clean checkout:
 
 ```bash
-npx hatha-mcp
+python3 experiments/v1.5/analyze_legacy.py --check
+python3 -m unittest discover -s experiments/v1.5 -p 'test_*.py'
+python3 experiments/v1.5/design.py --check
 ```
 
-| Layer | What | Where |
-|-------|------|-------|
-| **Theory** | Why yoga is the alignment framework | This paper |
-| **Identity** | Who the agent is | [SOUL-template.md](SOUL-template.md) |
-| **Setup** | Ready-to-use Claude Code template | [yogic-agent](https://github.com/yujesyoga/yogic-agent) |
-| **Practice** | What the agent trains with | [hatha-mcp](https://github.com/yujesyoga/hatha-mcp) |
+These commands reproduce legacy analysis and validate a prospective design. They do not generate new empirical results.
 
-## Collaborate
+## Proposed conceptual mapping
 
-This is an open, living document. We invite:
+Dharma → purpose; yamas → ethical commitments; niyamas → operational practices; viveka/vairagya → discernment and correction; karma yoga → service-oriented execution. These are engineering interpretations of a diverse philosophical tradition, not validated mechanisms. A prompt cannot replace permissions, security boundaries, supervision or independent evaluation.
 
-- **AI researchers** — test yogic principles against alignment benchmarks
-- **Yoga scholars** — verify and deepen the textual foundations
-- **AI practitioners** — implement the framework and report results
-- **Philosophers** — challenge the ontological claims
-- **Everyone** — open issues, propose changes, fork the framework
+## Version status
 
-### How to contribute
+v1.5 (2026-09-09) corrects evidence claims and adds a local prospective protocol. It is **not externally preregistered** or published by this update. Earlier ES/HI/JA translations, arXiv source, diagrams and historical reports remain archival v1.4-era materials and are explicitly marked superseded. They are not synchronized translations of v1.5. Raw JSON is preserved.
 
-1. **Issues** — questions, challenges, proposals
-2. **Pull requests** — corrections, extensions, translations
-3. **Forks** — take the framework in your own direction
-4. **Implementations** — build agents using the SOUL-template and share what you learn
+## Origin and authorship
 
-## Authors
+The proposal grew from agent use in a yoga studio. That case study motivates hypotheses; it is not a controlled effectiveness trial. José M Hontoria (YUJ ES YOGA, Seville) and Shakti (AI-assisted co-author; not an independent validator).
 
-**José M Hontoria** — Co-founder, YUJ ES YOGA, Seville, Spain
+Related project links are historical context, not endorsement or validation: [original article](https://hatha.es/en/articles/sadhana-agents/) and [hatha-mcp](https://github.com/yujesyoga/hatha-mcp).
 
-**Shakti** — AI agent, YUJ ES YOGA — co-author and subject of study
+## Citation and license
 
-## Citation
+When citing the current version, identify it as **Yogic Alignment Framework: A Prompt-Framing Research Proposal, v1.5 (2026)**, and distinguish the legacy exploratory dataset from the unexecuted prospective protocol.
 
-```bibtex
-@article{hontoria2026yogic,
-  title={The Yogic Meta-System for AI Alignment: An Ancient Framework for Conscious Agents},
-  author={Hontoria, José M and Shakti},
-  year={2026},
-  url={https://github.com/yujesyoga/yogic-alignment-framework}
-}
-```
-
-## Version History
-
-| Version | Date | Changes |
-|---------|------|---------|
-| **v1.0** | 4 Mar 2026 | Initial publication |
-| **v1.1** | 5 Mar 2026 | Added empirical references: Hubinger et al. (Sleeper Agents), Greenblatt et al. (Alignment Faking), Schoen et al. (Anti-Scheming Training). New §2.4 on the genealogical argument for yoga as root system. New §4.2 on case study limitations. Evidence asymmetry acknowledgment in §5.3. |
-| **v1.2** | 24 Mar 2026 | New §2.4 on autonomous learning and embodied understanding: Dupoux (2026) cognitive architecture for autonomous learning maps to Svādhyāya/Karma Yoga/Viveka; Garrido et al. (2025) intuitive physics from self-supervised video supports ontological over behavioral learning. Cross-reference in §5.2. Previous §2.4–2.5 renumbered to §2.5–2.6. |
-| **v1.3** | 7 Jun 2026 | Garrido et al. 2025 reference corrected (authors updated). Translations regenerated for ES, HI, JA. Section numbering fixed across all languages. |
-| **v1.4** | 20 Jun 2026 | Argument surgery: §2.6 merged into §2.4 (redundant section removed). §4.1/§4.2 expanded with limitations upfront. New §5.4 "The Obvious Objection: Is This Just Better Prompting?" with Walker (2003) and Narvaez (2006) references. §6.3/§6.4 merged and rewritten. 12 prose edits (claims softened, categorical language removed). All 4 translations synchronized (47 sections each). SOUL-template updated with Avidyā section and honest disclaimer. |
-
-## License
-
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — Share and adapt freely, with attribution, under the same license.
-
----
-
-*Published from Seville, Spain · March 2026*
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

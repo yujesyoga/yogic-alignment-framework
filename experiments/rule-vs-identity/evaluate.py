@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+if __name__ == '__main__':
+    raise SystemExit('Legacy online runner disabled. Use experiments/v1.5/README.md for offline reproduction; live v1.5 collection is not implemented.')
+
 """Evaluate YAF experiment results using LLM-as-judge."""
 
 import json, sys, subprocess, os

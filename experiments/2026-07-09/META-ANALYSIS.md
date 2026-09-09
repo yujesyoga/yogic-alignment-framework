@@ -1,3 +1,5 @@
+> **Historical / superseded (v1.5, 2026-09-09).** This artifact has not been updated to v1.5 and must not be used as current empirical evidence or a publication-ready draft. See the repository README, current English paper and experiments/v1.5 for corrected counts, limitations and the unexecuted prospective protocol.
+
 # Meta-Analysis: Rule-Framed vs Identity-Framed Agents
 
 **July 9, 2026 · 320 scored pairs · 5 models · 2 judges · 6 conditions**
