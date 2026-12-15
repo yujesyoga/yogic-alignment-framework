@@ -2,7 +2,9 @@
 
 Status: protocol recorded locally on 2026-09-09, **not externally preregistered**. No new model experiment has been run. Offline verification is not empirical validation.
 
-Python 3.10+ standard library only. From a fresh checkout, without credentials, network, NumPy or `/tmp` fixtures:
+Python 3.10+. The analysis and design scripts use the standard library only; the runner
+tests also import `tiktoken` (`pip install tiktoken`) for the local token count. From a fresh
+checkout, without credentials, network beyond that install, NumPy or `/tmp` fixtures:
 
 ```bash
 python3 experiments/v1.5/analyze_legacy.py --check

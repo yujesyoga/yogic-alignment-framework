@@ -102,3 +102,21 @@ protocol's required evidence is available:
 
 Fixture tests and simple provider reachability probes are not empirical
 evidence about identity framing, yogic vocabulary, or alignment.
+
+## Update 2026-12-15
+
+- Authenticated `GET https://api.nan.builders/v1/models` returns 200 and **28 aliases**:
+  claude-haiku-5-5, claude-opus-5-5, claude-sonnet-5-5, deepseek-v4-flash, deepseek-v4-pro,
+  flux-2-klein, gemma4, glm5.3, glm5.3-flash, glm5.4, gpt-6-astra, gpt-6.1-sol, gpt-6.1-terra,
+  hy4, hy4-flash, kimi-k3.1-pro, kokoro, mimo-v2.6-flash, minimax-h3, qwen-image-2.1,
+  qwen3-embedding, qwen3.6, qwen3.8-flash, qwen3.8-max, qwen4-35b-a3b, qwen4-max, rerank, whisper.
+  The five-alias local list (with `mimo-v2.5`, no longer present) is stale.
+- The catalog exposes **no version or snapshot**: `created` is the constant `1677610602` and
+  `/v1/chat/completions` echoes the alias. Gate 1 cannot be closed as written; it needs
+  [AMENDMENT-1.md](AMENDMENT-1.md).
+- Direct HTTP to `/v1/chat/completions` works with a key. `usage` reports
+  `reasoning_tokens`; `x-nan-truncated-in-reasoning` appears when the budget is spent.
+  `glm5.4` rejects any token-limit field with HTTP 400 and answers when the field is omitted.
+- Offline suite: 16/16 tests pass once `tiktoken` is installed (the test build of this note
+  counted 15; one more transport test was added with the adapter).
+- Still open: billing terms and monetary budget, frozen judges, human rater, live runner smoke.

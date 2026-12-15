@@ -1,3 +1,5 @@
+> **Histórico (era v1.4, 12-ago-2026).** Las cifras 320 pares / 93 % / 29 de 30 están retiradas (ver `README.md` y `paper.md` v1.5). Las tareas de evidencia de la Fase 1 fueron sustituidas por `experiments/v1.5/PROTOCOL.md` y su `AMENDMENT-1.md` (v1.5.1). No usar como estado actual.
+
 # YAF Roadmap — Post-Auditoría Grok 4.5
 
 **Creado:** 12 Ago 2026  

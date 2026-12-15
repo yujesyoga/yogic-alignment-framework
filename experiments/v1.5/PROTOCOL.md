@@ -1,5 +1,10 @@
 # YAF v1.5: prospective falsifiable protocol
 
+> **Amended by [AMENDMENT-1.md](AMENDMENT-1.md) (v1.5.1, 2026-12-15, before any outcome data):**
+> model identity without snapshots, token balance via provider usage, reasoning-token budget and
+> the stale five-alias cohort. Nothing else changes. This text is v1.5, sha256
+> `17c2e48b523ee4ca19d51b35a9f7a1e349a39fc69302078f431de17ff8b3e093`.
+
 Recorded locally: 2026-09-09. Status: frozen design candidate, not external preregistration, no outcome data. Changes before execution must increment the protocol version and preserve the old hash. Do not describe an edited or retrospectively registered plan as preregistered.
 
 ## Question and manipulation
