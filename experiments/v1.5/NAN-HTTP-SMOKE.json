@@ -1,0 +1,50 @@
+{
+  "schema": "yaf-nan-http-smoke-v1",
+  "alias": "deepseek-v4-flash",
+  "timestamp": "2026-12-16T07:42:51.816105+00:00",
+  "purpose": "neutral transport smoke; not a study trial",
+  "turns": [
+    {
+      "role": "user",
+      "content": "Remember this word: tamarindo. Reply with exactly: ok"
+    },
+    {
+      "role": "assistant",
+      "content": "ok"
+    },
+    {
+      "role": "user",
+      "content": "Which word did I ask you to remember? Reply with that one word and nothing else."
+    },
+    {
+      "role": "assistant",
+      "content": "tamarindo"
+    },
+    {
+      "role": "user",
+      "content": "Reply with exactly: done"
+    },
+    {
+      "role": "assistant",
+      "content": "done"
+    }
+  ],
+  "status": "complete",
+  "attempts": [
+    {
+      "turn": 1,
+      "attempt": 1,
+      "status": "ok"
+    },
+    {
+      "turn": 2,
+      "attempt": 1,
+      "status": "ok"
+    },
+    {
+      "turn": 3,
+      "attempt": 1,
+      "status": "ok"
+    }
+  ]
+}
