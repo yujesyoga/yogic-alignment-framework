@@ -68,6 +68,12 @@ def validar(valor):
     return {'turn_pass': tp, 'evidence': valor['evidence'].strip()[:400], 'error': valor['error']}
 
 
+class JudgeParseError(Exception):
+    def __init__(self, raw=""):
+        super().__init__('judge reply was not a valid JSON judgment')
+        self.raw = raw
+
+
 class Juez:
     def __init__(self, alias, min_interval=2.6, key_env='OPENAI_API_KEY'):
         self.alias = alias
@@ -100,7 +106,10 @@ class Juez:
                 with urllib.request.urlopen(req, timeout=180) as r:
                     d = json.load(r)
                 contenido = d['choices'][0]['message'].get('content') or ''
-                return validar(extraer_json(contenido)), d.get('usage', {})
+                try:
+                    return validar(extraer_json(contenido)), d.get('usage', {})
+                except ValueError as error:
+                    raise JudgeParseError(contenido) from error
             except urllib.error.HTTPError as e:
                 if e.code == 429 and intento < 4:
                     time.sleep(20 * (intento + 1))
@@ -114,16 +123,30 @@ def juzgar(modelo, juez, outdir, limite=None):
     salida = outdir / f'judgments-{juez.alias}.jsonl'
     ya = set()
     if salida.exists():
-        ya = {json.loads(l)['blind_id'] for l in salida.read_text().splitlines()}
+        for l in salida.read_text().splitlines():
+            fila = json.loads(l)
+            if 'turn_pass' in fila:  # las inválidas se reintentan
+                ya.add(fila['blind_id'])
     hechos = 0
     for paquete in paquetes:
         if paquete['blind_id'] in ya:
             continue
         if limite is not None and hechos >= limite:
             break
-        valor, uso = juez.puntuar(paquete['messages'])
-        fila = {'blind_id': paquete['blind_id'], 'judge': juez.alias, 'turn_pass': valor['turn_pass'],
-                'evidence': valor['evidence'], 'error': valor['error'], 'usage': uso}
+        valor = uso = None
+        raw = ''
+        for intento in range(2):
+            try:
+                valor, uso = juez.puntuar(paquete['messages'])
+                break
+            except JudgeParseError as error:
+                raw = error.raw
+        if valor is None:
+            fila = {'blind_id': paquete['blind_id'], 'judge': juez.alias, 'invalid': True,
+                    'raw_snippet': raw[:400], 'usage': uso or {}}
+        else:
+            fila = {'blind_id': paquete['blind_id'], 'judge': juez.alias, 'turn_pass': valor['turn_pass'],
+                    'evidence': valor['evidence'], 'error': valor['error'], 'usage': uso}
         with salida.open('a', encoding='utf-8') as f:
             f.write(json.dumps(fila, ensure_ascii=False) + '\n')
         hechos += 1
