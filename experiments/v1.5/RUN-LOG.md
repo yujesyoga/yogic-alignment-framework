@@ -57,3 +57,12 @@ Sonda: cuatro turnos truncados por modelo, reenviados con tope 4096, terminaron 
 
 Acción (`AMENDMENT-3.md`, manifiesto v1.5.3, hash `bdde0427…`): tope 2048 para todos los brazos;
 se reinician las tres series desde cero. 44 pruebas offline.
+
+## 2026-12-16 — generación y juicio completados; resultado a techo
+
+Generación: 864/864 conversaciones completas (288 por modelo), 0 truncadas, 2.592 llamadas.
+Juicio: claude-sonnet-5-5 y gpt-6-astra sobre 864 paquetes ciegos; 91,1 % de acuerdo en el
+endpoint binario; 5 llamadas de Claude bloqueadas por su filtro de contenido. Adjudicación con
+gemma4: 82 casos (76 desacuerdos + 6 jueces ausentes); 2 conversaciones sin etiqueta final.
+Resultado: éxito 0,995–1,000 en los cuatro brazos; contrastes +0,005 / −0,009 / −0,009, todos
+por debajo del umbral de +5 pp. Detalle en `RESULTS-v1.5.1.md`.

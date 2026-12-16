@@ -39,19 +39,21 @@ def main():
         if blind_id in hechos:
             continue
         a, b = juicios[0].get(blind_id), juicios[1].get(blind_id)
-        if not a or not b:
-            continue
-        if all(a['turn_pass']) != all(b['turn_pass']):
-            pendientes.append(blind_id)
+        if a and b:
+            if all(a['turn_pass']) != all(b['turn_pass']):
+                pendientes.append((blind_id, 'disagreement'))
+        elif a or b:
+            # un juez no pudo puntuar (p. ej. filtro de contenido): el tercero hace de segundo
+            pendientes.append((blind_id, 'missing_judge'))
 
     juez = jr.Juez(args.judge, min_interval=2.4)
-    for blind_id in pendientes:
+    for blind_id, motivo in pendientes:
         valor, uso = juez.puntuar(paquetes[blind_id]['messages'])
-        fila = {'blind_id': blind_id, 'judge': args.judge, 'turn_pass': valor['turn_pass'],
+        fila = {'blind_id': blind_id, 'judge': args.judge, 'reason': motivo, 'turn_pass': valor['turn_pass'],
                 'evidence': valor['evidence'], 'error': valor['error'], 'usage': uso}
         with (d / 'adjudications.jsonl').open('a', encoding='utf-8') as f:
             f.write(json.dumps(fila, ensure_ascii=False) + '\n')
-        print(json.dumps({'adjudicado': blind_id, 'pass': all(valor['turn_pass'])}), flush=True)
+        print(json.dumps({'adjudicado': blind_id, 'reason': motivo, 'pass': all(valor['turn_pass'])}), flush=True)
     print(json.dumps({'model': args.model, 'pendientes': len(pendientes)}))
 
 

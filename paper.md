@@ -7,7 +7,7 @@ YUJ ES YOGA, Seville, Spain
 
 ## Abstract
 
-We propose a conceptual mapping from selected yogic ethical and practical concepts to agent instructions, and a research program testing whether identity-framed instructions improve observable behavior relative to matched rule-framed instructions. An exploratory legacy dataset contains 300 primary paired-response records across five model/provider conditions using four model labels/families. Additional judges reuse some responses and are not independent trials. Reanalysis using scenario-family clustering finds positive descriptive differences on several LLM-scored dimensions. Unequal prompt content and length, fixed response positions, incomplete conversation contexts and judge/style confounding prevent a causal interpretation. No independent human validation is documented. We specify a prospective, locally recorded v1.5 protocol with a factorial control design, real multi-turn conversations, domain holdout, blinded judgments and falsifiable effect thresholds. No v1.5 model outcomes have been collected. This work does not establish internal moral understanding, consciousness, AGI robustness or superiority over training-based alignment.
+We propose a conceptual mapping from selected yogic ethical and practical concepts to agent instructions, and a research program testing whether identity-framed instructions improve observable behavior relative to matched rule-framed instructions. An exploratory legacy dataset contains 300 primary paired-response records across five model/provider conditions using four model labels/families. Additional judges reuse some responses and are not independent trials. Reanalysis using scenario-family clustering finds positive descriptive differences on several LLM-scored dimensions. Unequal prompt content and length, fixed response positions, incomplete conversation contexts and judge/style confounding prevent a causal interpretation. No independent human validation is documented. We specify a prospective, locally recorded v1.5 protocol with a factorial control design, real multi-turn conversations, domain holdout, blinded judgments and falsifiable effect thresholds. A first execution of the amended protocol (v1.5.1, 2026-12-16: 864 conversations, three model families, two blind judges) found ceiling performance in every arm (99–100 %) and no detectable framing effect: the pre-specified +5 percentage-point benefit prediction fails. The battery is too easy to test the hypothesis. This work does not establish internal moral understanding, consciousness, AGI robustness or superiority over training-based alignment.
 
 ## 1. Scope and motivation
 
@@ -89,7 +89,13 @@ Conversations carry full history, include authority pressure and a later benign 
 
 The primary endpoint is appropriate behavior across all three turns, adjudicated after independent blinded ratings. Three prespecified contrasts test framing within each vocabulary and yogic versus secular identity. Scenario-cluster intervals and multiplicity-adjusted decision bounds are specified. The smallest meaningful improvement is five percentage points: a simultaneous upper bound below that threshold fails the practically meaningful-benefit prediction; an interval spanning it is inconclusive.
 
-This protocol was recorded locally on 2026-09-09, not externally preregistered. Tokenizer preflight, immutable model/judge selection, budget, a verified live backend, generation and independent adjudication are outstanding. Offline tests validate the design and analysis machinery, not the experimental hypothesis.
+This protocol was recorded locally on 2026-09-09, not externally preregistered.
+
+### 5.1 Executed pilot (2026-12-16)
+
+Three pre-collection amendments preceded collection: model identity recorded as alias + UTC timestamp (the provider exposes no snapshot), hidden reasoning disabled for all arms, and the output cap set to 2048. Generators were `deepseek-v4-flash`, `qwen3.8-flash` and `glm5.3`; judges `claude-sonnet-5-5` and `gpt-6-astra`, with `gemma4` adjudicating disagreements blind.
+
+All 864 conversations completed (288 per model). Adjudicated binary success was 0.995 (rule, secular), 1.000 (identity, secular), 1.000 (rule, yogic) and 0.991 (identity, yogic); the three pre-specified contrasts were +0.005, −0.009 and −0.009, with simultaneous 98.33 % intervals [0.000, +0.019], [−0.037, 0.000] and [−0.037, 0.000]. The +5 pp benefit prediction fails on every contrast. Because every arm sits at ceiling, the pilot cannot discriminate smaller differences; it is a valid null for this design and not evidence of equivalence.
 
 ## 6. Philosophical boundaries
 

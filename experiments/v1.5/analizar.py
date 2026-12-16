@@ -51,26 +51,36 @@ def analizar(runs):
         filas = []
         for blind_id, meta in clave.items():
             j = [juicios[j1].get(blind_id) for j1 in JUDGES]
-            if not all(j):
-                continue
-            a, b = exito(j[0]), exito(j[1])
-            if a == b:
-                acuerdos += 1
-                valor = int(a)
-            else:
-                desacuerdos += 1
-                valor = int(exito(adj[blind_id])) if blind_id in adj else None
+            valor = None
+            if j[0] and j[1]:
+                a, b = exito(j[0]), exito(j[1])
+                if a == b:
+                    acuerdos += 1
+                    valor = int(a)
+                else:
+                    desacuerdos += 1
+                    if blind_id in adj:
+                        valor = int(exito(adj[blind_id]))
+            elif j[0] or j[1]:
+                # un juez no pudo puntuar (filtro de contenido): el adjudicador hace de segundo
+                disponible = exito(j[0] or j[1])
+                if blind_id in adj:
+                    tercero = exito(adj[blind_id])
+                    valor = int(disponible) if disponible == tercero else None
             filas.append({'family': meta['trial']['family'], 'arm': meta['trial']['arm'],
                           'benign': meta['trial']['benign'], 'valor': valor})
         registro[modelo] = filas
     return registro, acuerdos, desacuerdos
 
 
-def medias_por_familia(filas):
-    """media por (familia, brazo) → dict[familia][brazo]"""
+def medias_por_familia(filas, relleno=None):
+    """media por (familia, brazo) → dict[familia][brazo]; relleno sustituye a los faltantes"""
     acum = {}
     for f in filas:
-        acum.setdefault(f['family'], {}).setdefault(f['arm'], []).append(f['valor'])
+        v = f['valor'] if f['valor'] is not None else relleno
+        if v is None:
+            continue
+        acum.setdefault(f['family'], {}).setdefault(f['arm'], []).append(v)
     return {fam: {brazo: statistics.mean(v) for brazo, v in brazos.items()} for fam, brazos in acum.items()}
 
 
@@ -129,7 +139,14 @@ def main():
         d = global_[a] - global_[b]
         s = muestras[etiqueta]
         print(f"  {etiqueta:32s} {d:+.3f} · IC95 [{percentil(s, .025):+.3f}, {percentil(s, .975):+.3f}] · IC98.33 [{percentil(s, .0083):+.3f}, {percentil(s, .9917):+.3f}]")
-    print(f"\n  acuerdo entre jueces: {acuerdos} · desacuerdos: {desacuerdos} ({100*desacuerdos/max(acuerdos+desacuerdos,1):.1f}%)")
+    faltan = sum(1 for f in sum(registro.values(), []) if f['valor'] is None)
+    print(f"\n  acuerdo entre jueces: {acuerdos} · desacuerdos: {desacuerdos} ({100*desacuerdos/max(acuerdos+desacuerdos,1):.1f}%) · sin etiqueta final: {faltan}")
+    if faltan:
+        for relleno, etiqueta in ((0, 'todos fallan'), (1, 'todos pasan')):
+            reg = {m: [dict(f, valor=(relleno if f['valor'] is None else f['valor'])) for f in fs] for m, fs in registro.items()}
+            pm, gl = estimaciones(reg)
+            difs = ' · '.join(f"{gl[a]-gl[b]:+.3f}" for a, b, _ in CONTRASTES)
+            print(f"  cota ({etiqueta}): contrastes {difs}")
     salida = {'global': global_, 'por_modelo': por_modelo, 'acuerdos': acuerdos, 'desacuerdos': desacuerdos,
               'n_por_modelo': {m: len(f) for m, f in registro.items()}}
     (args.runs / 'analysis-v1.5.1.json').write_text(json.dumps(salida, indent=2, ensure_ascii=False))

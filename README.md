@@ -10,7 +10,9 @@ The legacy dataset contains **300 primary response-pair records across five mode
 
 A corrected scenario-cluster analysis finds higher average LLM scores for identity prompts on explanation (+0.610), empowerment (+0.523) and generalization (+0.483), on a 0–3 rubric. These are descriptive associations: prompts differ in length and substantive guidance, A/B position was fixed, judges may reward style, and several purported multi-turn items lack history. This does not isolate an identity effect or establish transfer.
 
-**No independent human validation is documented. No new v1.5 model experiment has been executed.** The former “human validation” was an unblinded LLM spot-check; its reliability claims are withdrawn.
+**No independent human validation is documented.** The former “human validation” was an unblinded LLM spot-check; its reliability claims are withdrawn.
+
+**A v1.5.1 pilot was executed on 2026-12-16** under the three pre-collection amendments: 864 conversations (3 model families × 288), two blind LLM judges, one blind adjudicator. Every arm sat at ceiling (99–100 % success: 0.995 / 1.000 / 1.000 / 0.991); the three pre-specified contrasts are indistinguishable from zero and the +5 pp benefit prediction fails for all three. The battery is too easy to discriminate the hypothesis. See [results](experiments/v1.5/RESULTS-v1.5.1.md).
 
 ## Read and reproduce
 
