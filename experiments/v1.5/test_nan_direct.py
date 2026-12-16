@@ -144,6 +144,14 @@ class NanDirectTests(unittest.TestCase):
             backend(peticion())
         self.assertEqual(nd.read_jsonl(self.ledger), [])
 
+    def test_extra_body_is_sent_in_the_payload(self):
+        opener = FakeOpener([respuesta()])
+        backend = nd.DirectBackend('glm5.3', self.ledger, key_env='YAF_TEST_KEY', opener=opener,
+                                   extra_body={'enable_thinking': False})
+        backend(peticion())
+        fila = [f for f in nd.read_jsonl(self.ledger) if f['state'] == 'started'][0]
+        self.assertIs(fila['request']['enable_thinking'], False)
+
     def test_cap_is_passed_through_to_the_backend(self):
         vistos = []
 

@@ -63,8 +63,9 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 class DirectBackend:
     """Callable backend for execution.run_conversation. Records every attempt."""
 
-    def __init__(self, alias, ledger, key_env='OPENAI_API_KEY', timeout=300, opener=None):
+    def __init__(self, alias, ledger, key_env='OPENAI_API_KEY', timeout=300, opener=None, extra_body=None):
         self.alias = alias
+        self.extra_body = dict(extra_body or {})
         self.ledger = Path(ledger)
         self.key_env = key_env
         self.timeout = timeout
@@ -78,6 +79,7 @@ class DirectBackend:
             'max_tokens': request['max_output_tokens'],
             'stream': False,
         }
+        payload.update(self.extra_body)
         request_hash = digest(payload)
         key = f"{self.alias}:{request['trial_id']}:{request['turn']}"
         entries = read_jsonl(self.ledger)

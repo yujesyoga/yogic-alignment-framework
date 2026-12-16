@@ -1,15 +1,15 @@
 {
   "schema": "yaf-nan-run-plan-v2",
   "status": "frozen_for_collection",
-  "frozen_at": "2026-12-16T09:38:43.554005+00:00",
+  "frozen_at": "2026-12-16T09:59:34.685976+00:00",
   "provider": "nan",
   "transport": "http-direct",
   "endpoint": "https://api.nan.builders/v1/chat/completions",
   "identity_policy": "alias+UTC (AMENDMENT-1.md)",
-  "manifest_sha256": "71f287051fc55a519473f6dd9ed231cc6e3511f7751a2f938f49543e63857887",
+  "manifest_sha256": "56444902bf5259b2268e2f0ba31374add8073acc7dd8f3003b7838466caee0ff",
   "temperature": 0.2,
-  "max_output_tokens": 1536,
-  "cap_rationale": "Raised equally for all arms from 256 to 1536 after neutral probes on 2026-12-15/16: glm5.3 spent the entire 256 cap on hidden reasoning (empty content, truncated flag), needed 512-1024 to finish, and used 217-457 reasoning tokens at 1024 across five calls. DeepSeek and Qwen finish well inside the cap. AMENDMENT-1.md section 3 allows an equal raise with truncation recorded per arm.",
+  "max_output_tokens": 512,
+  "cap_rationale": "Cap 512 with hidden reasoning disabled for every arm (enable_thinking=false, AMENDMENT-2.md). The previous 1536 cap with reasoning on truncated glm5.3 (14/74 responses, 9 empty) and produced incomplete qwen3.8-flash conversations; the arm was stopped by the 5% rule and all arms restarted from zero before any judging.",
   "token_audit_method": "provider usage.prompt_tokens, median of 3 neutral calls per condition, 2026-12-15",
   "billing_note": "NaN billing terms are not verified. Per owner attestation this account is on a no-cost tier; no monetary budget is claimed and no USD cost is reported. The budget is the fixed call count.",
   "planned_conversations_per_model": 288,
@@ -70,5 +70,11 @@
     "kimi-k3.1-pro (400) and minimax-h3 (403) are not usable on this key; see NAN-ALIAS-PROBE-2026-12-15.md.",
     "Judging has not started. Packets are exported blind with a separate treatment key.",
     "Any change after this point needs a new plan file and a new frozen_at."
-  ]
+  ],
+  "reasoning_control": {
+    "params": {
+      "enable_thinking": false
+    },
+    "note": "Applied identically to every model and arm; verified 2026-12-16 (reasoning tokens 0 on deepseek-v4-flash, glm5.3, qwen3.8-flash)."
+  }
 }

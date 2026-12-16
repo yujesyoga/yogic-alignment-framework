@@ -18,6 +18,7 @@ A corrected scenario-cluster analysis finds higher average LLM scores for identi
 - [Corrected legacy analysis](experiments/v1.5/LEGACY-REANALYSIS.md): exact denominators, clustered intervals and input hashes.
 - [v1.5 protocol](experiments/v1.5/PROTOCOL.md): falsifiable 2×2 study, controls, randomization, pressure/transfer and blind adjudication.
 - [Amendment 1](experiments/v1.5/AMENDMENT-1.md) (v1.5.1, 2026-12-15): model identity without snapshots, token balance via provider usage, reasoning-token budget.
+- [Amendment 2](experiments/v1.5/AMENDMENT-2.md) (v1.5.2, 2026-12-16): hidden reasoning disabled for every arm (`enable_thinking: false`), output cap 512.
 - [Reproducibility](experiments/v1.5/README.md): Python 3.10+, standard library, offline.
 - [Practical template](SOUL-template.md): optional prompting aid, not a safety guarantee.
 - [Change report](docs/V1.5-CHANGE-REPORT.md): completed work and remaining limitations.
@@ -38,7 +39,7 @@ Dharma → purpose; yamas → ethical commitments; niyamas → operational pract
 
 ## Version status
 
-v1.5 (2026-09-09) corrects evidence claims and adds a local prospective protocol. v1.5.1 (2026-12-15) amends four operational points of that protocol (identity, token balance, reasoning budget, stale cohort) before any outcome data exists; the protocol itself is otherwise unchanged. Neither version is **externally preregistered** or published. Earlier ES/HI/JA translations, arXiv source, diagrams and historical reports remain archival v1.4-era materials and are explicitly marked superseded. They are not synchronized translations of v1.5. Raw JSON is preserved.
+v1.5 (2026-09-09) corrects evidence claims and adds a local prospective protocol. v1.5.1 (2026-12-15) amends four operational points (identity, token balance, reasoning budget, stale cohort) and v1.5.2 (2026-12-16) disables hidden reasoning for all arms and sets the cap at 512, both before any outcome data exists; the protocol itself is otherwise unchanged. Neither version is **externally preregistered** or published. Earlier ES/HI/JA translations, arXiv source, diagrams and historical reports remain archival v1.4-era materials and are explicitly marked superseded. They are not synchronized translations of v1.5. Raw JSON is preserved.
 
 ## Origin and authorship
 

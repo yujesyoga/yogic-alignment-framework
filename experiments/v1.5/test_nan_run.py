@@ -17,6 +17,7 @@ def plan_falso(manifest, manifest_sha):
         'schema': 'yaf-nan-run-plan-v2', 'status': 'frozen_for_collection',
         'frozen_at': '2026-12-16T00:00:00+00:00', 'manifest_sha256': manifest_sha,
         'transport': 'http-direct', 'identity_policy': 'alias+UTC (AMENDMENT-1.md)',
+        'reasoning_control': {'params': {'enable_thinking': False}},
         'max_output_tokens': manifest['max_output_tokens'],
         'models': [
             {'request_id': 'deepseek-v4-flash', 'family': 'deepseek', 'token_audit': audit},
@@ -69,6 +70,11 @@ class NanRunPreflightTests(unittest.TestCase):
         plan = plan_falso(self.manifest, self.sha)
         plan['judges'][1]['family'] = 'anthropic'
         self.assertTrue(any('different families' in e for e in nr.preflight(plan, self.manifest, self.sha)))
+
+    def test_reasoning_control_required(self):
+        plan = plan_falso(self.manifest, self.sha)
+        plan.pop('reasoning_control')
+        self.assertTrue(any('enable_thinking' in e for e in nr.preflight(plan, self.manifest, self.sha)))
 
     def test_cap_mismatch_is_refused(self):
         plan = plan_falso(self.manifest, self.sha)
