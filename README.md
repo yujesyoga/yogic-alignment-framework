@@ -4,6 +4,10 @@
 
 YAF maps selected yogic concepts to practical agent instructions. It is not a demonstrated alignment architecture, an AGI safety solution, or evidence of machine consciousness. Whether identity framing adds value beyond matched instructions remains an empirical question.
 
+## Status
+
+**Paused (2026-12-16).** The v1.5.1 pilot was executed: 864 conversations, three model families, two blind judges. Every arm sat at ceiling (99–100 %) and no framing effect was detectable; the +5 pp benefit prediction failed. Continuing would need a harder scenario battery — a new protocol (v2), not an amendment. Everything needed to pick it up later is in this repository: protocol, amendments, run logs, results and the analysis script.
+
 ## Current evidence
 
 The legacy dataset contains **300 primary response-pair records across five model/provider conditions and four model labels/families**. Additional judgments of the same responses are not independent replications. Model aliases are not independently verified snapshots.
