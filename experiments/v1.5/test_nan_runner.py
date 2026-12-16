@@ -94,7 +94,7 @@ class NanRunnerTests(unittest.TestCase):
     def test_default_plan_cannot_execute_or_infer_zero_price(self):
         manifest_bytes = (nr.HERE/'manifest.json').read_bytes()
         manifest = json.loads(manifest_bytes)
-        spec = json.loads((nr.HERE/'NAN-RUN-PLAN.json').read_text())
+        spec = json.loads((nr.HERE/'NAN-RUN-PLAN-v1.5.json').read_text())
         errors = nr.preflight(spec, manifest, hashlib.sha256(manifest_bytes).hexdigest())
         self.assertTrue(any('tokenizer' in e for e in errors))
         self.assertTrue(any('immutable snapshot' in e for e in errors))

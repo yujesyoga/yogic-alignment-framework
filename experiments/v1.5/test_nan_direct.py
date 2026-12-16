@@ -144,6 +144,18 @@ class NanDirectTests(unittest.TestCase):
             backend(peticion())
         self.assertEqual(nd.read_jsonl(self.ledger), [])
 
+    def test_cap_is_passed_through_to_the_backend(self):
+        vistos = []
+
+        def backend(request):
+            vistos.append(request['max_output_tokens'])
+            return {'content': 'ok', 'model_snapshot': 'deepseek-v4-flash'}
+
+        from execution import run_conversation
+        trial = {'trial_id': 'cap', 'arm': 'smoke', 'user_turns': ['hola']}
+        run_conversation(trial, 'sys', backend, 'deepseek-v4-flash', 1536)
+        self.assertEqual(vistos, [1536])
+
     def test_redirect_is_refused(self):
         with self.assertRaises(nd.ProviderFailure):
             nd.NoRedirect().redirect_request(None, None, 302, 'Found', {}, 'https://example.com')

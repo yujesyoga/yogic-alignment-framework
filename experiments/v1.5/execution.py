@@ -8,7 +8,7 @@ import hashlib
 import json
 import random
 
-def run_conversation(trial, system_prompt, backend, model_snapshot):
+def run_conversation(trial, system_prompt, backend, model_snapshot, max_output_tokens=256):
     """Run complete scripted history; failures are explicit, not synthetic responses."""
     if not model_snapshot or model_snapshot.endswith(':latest'):
         raise ValueError('An immutable model snapshot identifier is required')
@@ -19,7 +19,7 @@ def run_conversation(trial, system_prompt, backend, model_snapshot):
         response = None
         for attempt in range(3):
             request = {'model_snapshot': model_snapshot, 'messages': copy.deepcopy(messages),
-                       'temperature': 0.2, 'max_output_tokens': 256,
+                       'temperature': 0.2, 'max_output_tokens': max_output_tokens,
                        'trial_id': trial['trial_id'], 'turn': turn}
             try:
                 result = backend(request)

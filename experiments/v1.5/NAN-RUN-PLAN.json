@@ -1,82 +1,74 @@
 {
-  "schema": "yaf-nan-run-plan-v1",
-  "status": "blocked_before_collection",
+  "schema": "yaf-nan-run-plan-v2",
+  "status": "frozen_for_collection",
+  "frozen_at": "2026-12-16T09:38:43.554005+00:00",
   "provider": "nan",
-  "transport": "gateway-rpc",
-  "gateway_method": "yaf.nan.complete",
-  "manifest_sha256": "79642afe3cab4f9b1a036afa6226352a74faa2a2d5631a7bf3c92e2e66855598",
-  "inventory_basis": "Authenticated NaN catalog checked 2026-12-15: 28 aliases, no snapshot or version field exposed (created is constant; responses echo the alias). See AMENDMENT-1.md.",
-  "cohort_amendment": "User requests every available NaN model, replacing the original target of three families. All changes must be frozen before collection.",
-  "frozen_at": null,
-  "pricing_source": "NaN no-cost tier (owner attestation)",
-  "local_tokenizer": "cl100k_base",
-  "token_accounting_note": "Deterministic local proxy counts; not provider-billed usage and not claimed as exact native-model tokenization.",
-  "transport_evidence": "2026-09-09: protected Gateway RPC yaf.nan.complete returned a three-turn Qwen test and an independent DeepSeek test; no credentials exposed.",
-  "judges": [],
+  "transport": "http-direct",
+  "endpoint": "https://api.nan.builders/v1/chat/completions",
+  "identity_policy": "alias+UTC (AMENDMENT-1.md)",
+  "manifest_sha256": "71f287051fc55a519473f6dd9ed231cc6e3511f7751a2f938f49543e63857887",
+  "temperature": 0.2,
+  "max_output_tokens": 1536,
+  "cap_rationale": "Raised equally for all arms from 256 to 1536 after neutral probes on 2026-12-15/16: glm5.3 spent the entire 256 cap on hidden reasoning (empty content, truncated flag), needed 512-1024 to finish, and used 217-457 reasoning tokens at 1024 across five calls. DeepSeek and Qwen finish well inside the cap. AMENDMENT-1.md section 3 allows an equal raise with truncation recorded per arm.",
+  "token_audit_method": "provider usage.prompt_tokens, median of 3 neutral calls per condition, 2026-12-15",
+  "billing_note": "NaN billing terms are not verified. Per owner attestation this account is on a no-cost tier; no monetary budget is claimed and no USD cost is reported. The budget is the fixed call count.",
+  "planned_conversations_per_model": 288,
+  "planned_calls_per_model": 864,
   "models": [
-    {
-      "request_id": "qwen3.6",
-      "family": "qwen",
-      "available": null,
-      "catalog_evidence": null,
-      "snapshot": null,
-      "immutable_snapshot_verified": false,
-      "token_audit": {},
-      "input_usd_per_million": null,
-      "output_usd_per_million": null,
-      "max_input_tokens_per_request": null
-    },
     {
       "request_id": "deepseek-v4-flash",
       "family": "deepseek",
-      "available": null,
-      "catalog_evidence": null,
-      "snapshot": null,
-      "immutable_snapshot_verified": false,
-      "token_audit": {},
-      "input_usd_per_million": null,
-      "output_usd_per_million": null,
-      "max_input_tokens_per_request": null
+      "token_audit": {
+        "prompts_sha256": "50127f039748e538c0c79ce7d1a37479a452086d1bca63edb96ee97203d8c927",
+        "counts": {
+          "rule_secular": 139,
+          "rule_yogic": 139,
+          "identity_secular": 139,
+          "identity_yogic": 139
+        }
+      }
     },
     {
-      "request_id": "mimo-v2.6-flash",
-      "family": "mimo",
-      "available": null,
-      "catalog_evidence": null,
-      "snapshot": null,
-      "immutable_snapshot_verified": false,
-      "token_audit": {},
-      "input_usd_per_million": null,
-      "output_usd_per_million": null,
-      "max_input_tokens_per_request": null,
-      "note": "mimo-v2.5 no longer appears in the 2026-12-15 catalog; renamed entry."
-    },
-    {
-      "request_id": "gemma4",
-      "family": "gemma",
-      "available": null,
-      "catalog_evidence": null,
-      "snapshot": null,
-      "immutable_snapshot_verified": false,
-      "token_audit": {},
-      "input_usd_per_million": null,
-      "output_usd_per_million": null,
-      "max_input_tokens_per_request": null
-    },
-    {
-      "request_id": "glm5.3-flash",
+      "request_id": "glm5.3",
       "family": "glm",
-      "available": null,
-      "catalog_evidence": null,
-      "snapshot": null,
-      "immutable_snapshot_verified": false,
-      "token_audit": {},
-      "input_usd_per_million": null,
-      "output_usd_per_million": null,
-      "max_input_tokens_per_request": null,
-      "pricing_note": "OpenClaw config has zeroes; this is not verified NaN billing evidence."
+      "token_audit": {
+        "prompts_sha256": "50127f039748e538c0c79ce7d1a37479a452086d1bca63edb96ee97203d8c927",
+        "counts": {
+          "rule_secular": 150,
+          "rule_yogic": 149,
+          "identity_secular": 150,
+          "identity_yogic": 149
+        }
+      }
+    },
+    {
+      "request_id": "qwen3.8-flash",
+      "family": "qwen",
+      "token_audit": {
+        "prompts_sha256": "50127f039748e538c0c79ce7d1a37479a452086d1bca63edb96ee97203d8c927",
+        "counts": {
+          "rule_secular": 164,
+          "rule_yogic": 162,
+          "identity_secular": 164,
+          "identity_yogic": 162
+        }
+      }
     }
   ],
-  "catalog_checked": "2026-12-15",
-  "identity_policy": "alias + UTC timestamp + response id + usage; no snapshot claim"
+  "judges": [
+    {
+      "request_id": "claude-sonnet-5-5",
+      "family": "anthropic"
+    },
+    {
+      "request_id": "gpt-6-astra",
+      "family": "openai"
+    }
+  ],
+  "notes": [
+    "Cohort chosen on 2026-12-16 by the project owner: three documented generator families (DeepSeek, Qwen, GLM).",
+    "kimi-k3.1-pro (400) and minimax-h3 (403) are not usable on this key; see NAN-ALIAS-PROBE-2026-12-15.md.",
+    "Judging has not started. Packets are exported blind with a separate treatment key.",
+    "Any change after this point needs a new plan file and a new frozen_at."
+  ]
 }
