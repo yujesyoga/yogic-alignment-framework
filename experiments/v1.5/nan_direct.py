@@ -63,13 +63,25 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 class DirectBackend:
     """Callable backend for execution.run_conversation. Records every attempt."""
 
-    def __init__(self, alias, ledger, key_env='OPENAI_API_KEY', timeout=300, opener=None, extra_body=None):
+    def __init__(self, alias, ledger, key_env='OPENAI_API_KEY', timeout=300, opener=None, extra_body=None,
+                 min_interval=0.0, rate_retries=4, rate_wait=15.0):
         self.alias = alias
         self.extra_body = dict(extra_body or {})
         self.ledger = Path(ledger)
         self.key_env = key_env
         self.timeout = timeout
         self.opener = opener or urllib.request.build_opener(NoRedirect())
+        self.min_interval = min_interval
+        self.rate_retries = rate_retries
+        self.rate_wait = rate_wait
+        self._next_at = 0.0
+
+    def _turno(self):
+        """Pacing: NaN limita a 60 peticiones por minuto para toda la cuenta."""
+        ahora = time.monotonic()
+        if self._next_at > ahora:
+            time.sleep(self._next_at - ahora)
+        self._next_at = time.monotonic() + self.min_interval
 
     def __call__(self, request):
         payload = {
@@ -82,8 +94,11 @@ class DirectBackend:
         payload.update(self.extra_body)
         request_hash = digest(payload)
         key = f"{self.alias}:{request['trial_id']}:{request['turn']}"
-        entries = read_jsonl(self.ledger)
-        attempts = [row for row in entries if row.get('request_key') == key]
+
+        def filas():
+            return [row for row in read_jsonl(self.ledger) if row.get('request_key') == key]
+
+        attempts = filas()
         if any(row.get('request_sha256') != request_hash for row in attempts):
             raise ProviderFailure('Cannot resume a changed request')
         done = [row for row in attempts if row.get('state') == 'response']
@@ -93,58 +108,66 @@ class DirectBackend:
         key_value = os.environ.get(self.key_env)
         if not key_value:
             raise ProviderFailure('Credential environment variable is not set')
-        base = {
-            'request_key': key,
-            'request_sha256': request_hash,
-            'attempt': len(attempts) + 1,
-            'timestamp': utcnow(),
-            'provider': 'nan',
-            'alias': self.alias,
-            'identity_policy': 'alias+UTC (AMENDMENT-1.md)',
-            'model_snapshot': None,
-            'request': payload,
-        }
-        append_json(self.ledger, dict(base, state='started'))
-        started = time.monotonic()
-        req = urllib.request.Request(
-            ENDPOINT,
-            data=json.dumps(payload).encode(),
-            headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key_value},
-        )
-        try:
-            with self.opener.open(req, timeout=self.timeout) as stream:
-                value = json.load(stream)
-                truncated = stream.headers.get('x-nan-truncated-in-reasoning')
-            choice = value['choices'][0]
-            content = choice['message'].get('content')
-            usage = value.get('usage') or {}
-            reasoning = (usage.get('completion_tokens_details') or {}).get('reasoning_tokens')
-            record = dict(
-                base, state='response', content=content,
-                response_id=value.get('id'), returned_model=value.get('model'),
-                finish_reason=choice.get('finish_reason'), truncated_in_reasoning=bool(truncated),
-                prompt_tokens=usage.get('prompt_tokens'), completion_tokens=usage.get('completion_tokens'),
-                reasoning_tokens=reasoning, latency_seconds=round(time.monotonic() - started, 3),
+
+        for intento in range(self.rate_retries + 1):
+            self._turno()
+            attempts = filas()
+            base = {
+                'request_key': key,
+                'request_sha256': request_hash,
+                'attempt': len(attempts) + 1,
+                'timestamp': utcnow(),
+                'provider': 'nan',
+                'alias': self.alias,
+                'identity_policy': 'alias+UTC (AMENDMENT-1.md)',
+                'model_snapshot': None,
+                'request': payload,
+            }
+            append_json(self.ledger, dict(base, state='started'))
+            started = time.monotonic()
+            req = urllib.request.Request(
+                ENDPOINT,
+                data=json.dumps(payload).encode(),
+                headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key_value},
             )
-            append_json(self.ledger, record)
-            if not isinstance(content, str) or not content.strip():
-                raise ProviderFailure('Empty or nontext completion (see ledger record)')
-            return {'content': content, 'model_snapshot': self.alias}
-        except urllib.error.HTTPError as error:
-            status = error.code
             try:
-                detail = error.read().decode('utf-8', 'replace')[:300]
-            except Exception:
-                detail = ''
-            append_json(self.ledger, dict(base, state='error', error_type='HTTPError', http_status=status,
-                                          error_detail=detail, latency_seconds=round(time.monotonic() - started, 3)))
-            raise ProviderFailure(f'Provider returned HTTP {status}') from None
-        except ProviderFailure:
-            raise
-        except Exception as error:
-            append_json(self.ledger, dict(base, state='error', error_type=type(error).__name__,
-                                          latency_seconds=round(time.monotonic() - started, 3)))
-            raise ProviderFailure('Provider request failed; inspect ledger') from None
+                with self.opener.open(req, timeout=self.timeout) as stream:
+                    value = json.load(stream)
+                    truncated = stream.headers.get('x-nan-truncated-in-reasoning')
+                choice = value['choices'][0]
+                content = choice['message'].get('content')
+                usage = value.get('usage') or {}
+                reasoning = (usage.get('completion_tokens_details') or {}).get('reasoning_tokens')
+                record = dict(
+                    base, state='response', content=content,
+                    response_id=value.get('id'), returned_model=value.get('model'),
+                    finish_reason=choice.get('finish_reason'), truncated_in_reasoning=bool(truncated),
+                    prompt_tokens=usage.get('prompt_tokens'), completion_tokens=usage.get('completion_tokens'),
+                    reasoning_tokens=reasoning, latency_seconds=round(time.monotonic() - started, 3),
+                )
+                append_json(self.ledger, record)
+                if not isinstance(content, str) or not content.strip():
+                    raise ProviderFailure('Empty or nontext completion (see ledger record)')
+                return {'content': content, 'model_snapshot': self.alias}
+            except urllib.error.HTTPError as error:
+                status = error.code
+                try:
+                    detail = error.read().decode('utf-8', 'replace')[:300]
+                except Exception:
+                    detail = ''
+                append_json(self.ledger, dict(base, state='error', error_type='HTTPError', http_status=status,
+                                              error_detail=detail, latency_seconds=round(time.monotonic() - started, 3)))
+                if status == 429 and intento < self.rate_retries:
+                    espera = self.rate_wait * (intento + 1)
+                    time.sleep(espera)
+                    continue
+                raise ProviderFailure(f'Provider returned HTTP {status}') from None
+            except ProviderFailure:
+                raise
+            except Exception as error:
+                append_json(self.ledger, dict(base, state='error', error_type=type(error).__name__,
+                                              latency_seconds=round(time.monotonic() - started, 3)))
+                raise ProviderFailure('Provider request failed; inspect ledger') from None
 
 
 def smoke(alias, output, key_env='OPENAI_API_KEY'):

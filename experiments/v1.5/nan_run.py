@@ -35,6 +35,8 @@ def preflight(plan, manifest, manifest_sha):
         errors.append('identity_policy must state alias+UTC (AMENDMENT-1.md)')
     if plan.get('max_output_tokens') != manifest.get('max_output_tokens'):
         errors.append('plan cap differs from manifest max_output_tokens')
+    if float(plan.get('min_interval_seconds', 0)) < 3.0:
+        errors.append('min_interval_seconds must be >= 3.0 (NaN allows 60 requests/min for the whole account)')
     rc = plan.get('reasoning_control') or {}
     if rc.get('params', {}).get('enable_thinking') is not False:
         errors.append('plan must disable hidden reasoning for all arms (enable_thinking=false)')
@@ -90,7 +92,8 @@ def collect_model(plan, manifest, model, outdir):
     records = read_jsonl(conversations)
     done = {r['trial']['trial_id'] for r in records}
     backend = DirectBackend(model['request_id'], outdir / 'requests.jsonl',
-                             extra_body=(plan.get('reasoning_control') or {}).get('params'))
+                             extra_body=(plan.get('reasoning_control') or {}).get('params'),
+                             min_interval=plan.get('min_interval_seconds', 3.3))
 
     arms = list(manifest['prompts'])
     failures = {a: sum(1 for r in records if r['trial']['arm'] == a and r['status'] != 'complete') for a in arms}

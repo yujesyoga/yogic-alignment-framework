@@ -18,6 +18,7 @@ def plan_falso(manifest, manifest_sha):
         'frozen_at': '2026-12-16T00:00:00+00:00', 'manifest_sha256': manifest_sha,
         'transport': 'http-direct', 'identity_policy': 'alias+UTC (AMENDMENT-1.md)',
         'reasoning_control': {'params': {'enable_thinking': False}},
+        'min_interval_seconds': 3.3,
         'max_output_tokens': manifest['max_output_tokens'],
         'models': [
             {'request_id': 'deepseek-v4-flash', 'family': 'deepseek', 'token_audit': audit},
@@ -70,6 +71,13 @@ class NanRunPreflightTests(unittest.TestCase):
         plan = plan_falso(self.manifest, self.sha)
         plan['judges'][1]['family'] = 'anthropic'
         self.assertTrue(any('different families' in e for e in nr.preflight(plan, self.manifest, self.sha)))
+
+    def test_pacing_required(self):
+        plan = plan_falso(self.manifest, self.sha)
+        plan['min_interval_seconds'] = 0
+        self.assertTrue(any('min_interval' in e for e in nr.preflight(plan, self.manifest, self.sha)))
+        plan.pop('min_interval_seconds')
+        self.assertTrue(any('min_interval' in e for e in nr.preflight(plan, self.manifest, self.sha)))
 
     def test_reasoning_control_required(self):
         plan = plan_falso(self.manifest, self.sha)

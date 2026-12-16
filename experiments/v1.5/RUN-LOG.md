@@ -32,3 +32,15 @@ generators (reasoning tokens 0 on deepseek-v4-flash, glm5.3 and qwen3.8-flash).
 Action (`AMENDMENT-2.md`, manifest v1.5.2, hash `56444902…`): every arm sends
 `enable_thinking: false`, the cap returns to 512 for all arms, the partial `runs/` are deleted
 and all three arms restart from zero. 36 offline tests pass.
+
+## 2026-12-16 — HTTP 429: rate limit de la cuenta (60/min), reinicio con ritmo
+
+Con las tres series en paralelo y el razonamiento ya desactivado, las respuestas llegaban bien
+pero aparecieron errores HTTP 429 «Rate limit reached: 60 requests per min»: glm5.3 paró en 28
+conversaciones (13 incompletas), deepseek 22 (12) y qwen 27 (10). Ninguno era un fallo del
+modelo; era la cuenta entera pidiendo más de lo permitido.
+
+Acción (mismo manifiesto v1.5.2, plan re-congelado): `DirectBackend` introduce un ritmo mínimo
+entre llamadas (3,3 s por proceso, ~54/min entre los tres) y reintenta hasta 4 veces tras un
+429 con espera creciente. El preflight exige `min_interval_seconds >= 3.0`. Las tres series se
+borran y se relanzan desde cero. 38 pruebas offline.

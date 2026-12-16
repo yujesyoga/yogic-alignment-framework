@@ -1,7 +1,7 @@
 {
   "schema": "yaf-nan-run-plan-v2",
   "status": "frozen_for_collection",
-  "frozen_at": "2026-12-16T09:59:34.685976+00:00",
+  "frozen_at": "2026-12-16T10:04:21.779855+00:00",
   "provider": "nan",
   "transport": "http-direct",
   "endpoint": "https://api.nan.builders/v1/chat/completions",
@@ -76,5 +76,7 @@
       "enable_thinking": false
     },
     "note": "Applied identically to every model and arm; verified 2026-12-16 (reasoning tokens 0 on deepseek-v4-flash, glm5.3, qwen3.8-flash)."
-  }
+  },
+  "min_interval_seconds": 3.3,
+  "rate_limit_note": "NaN allows 60 requests per minute for the whole account; three parallel arms pace at one call per 3.3 s each, with backoff on HTTP 429."
 }

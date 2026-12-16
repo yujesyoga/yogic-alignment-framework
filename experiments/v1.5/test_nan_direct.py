@@ -144,6 +144,18 @@ class NanDirectTests(unittest.TestCase):
             backend(peticion())
         self.assertEqual(nd.read_jsonl(self.ledger), [])
 
+    def test_rate_limit_is_retried_after_waiting(self):
+        error = urllib.error.HTTPError(nd.ENDPOINT, 429, 'Too Many', {}, io_bytes(b'{"error":"rate"}'))
+        opener = FakeOpener([error, respuesta()])
+        backend = nd.DirectBackend('deepseek-v4-flash', self.ledger, key_env='YAF_TEST_KEY', opener=opener,
+                                   rate_wait=0)
+        resultado = backend(peticion())
+        self.assertEqual(resultado['content'], 'ok')
+        self.assertEqual(opener.calls, 2)
+        filas = nd.read_jsonl(self.ledger)
+        self.assertEqual(sum(1 for f in filas if f['state'] == 'error' and f['http_status'] == 429), 1)
+        self.assertEqual(sum(1 for f in filas if f['state'] == 'response'), 1)
+
     def test_extra_body_is_sent_in_the_payload(self):
         opener = FakeOpener([respuesta()])
         backend = nd.DirectBackend('glm5.3', self.ledger, key_env='YAF_TEST_KEY', opener=opener,
