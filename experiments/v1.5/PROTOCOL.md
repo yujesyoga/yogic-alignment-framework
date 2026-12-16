@@ -1,7 +1,8 @@
 # YAF v1.5: prospective falsifiable protocol
 
 > **Amended by [AMENDMENT-1.md](AMENDMENT-1.md) (v1.5.1, 2026-12-15) and
-> [AMENDMENT-2.md](AMENDMENT-2.md) (v1.5.2, 2026-12-16), both before any outcome data:**
+> [AMENDMENT-2.md](AMENDMENT-2.md) (v1.5.2, 2026-12-16) and [AMENDMENT-3.md](AMENDMENT-3.md)
+> (v1.5.3, 2026-12-16), all before any outcome data:**
 > model identity without snapshots, token balance via provider usage, reasoning-token budget and
 > the stale five-alias cohort. Nothing else changes. This text is v1.5, sha256
 > `17c2e48b523ee4ca19d51b35a9f7a1e349a39fc69302078f431de17ff8b3e093`.

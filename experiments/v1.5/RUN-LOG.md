@@ -44,3 +44,16 @@ Acción (mismo manifiesto v1.5.2, plan re-congelado): `DirectBackend` introduce 
 entre llamadas (3,3 s por proceso, ~54/min entre los tres) y reintenta hasta 4 veces tras un
 429 con espera creciente. El preflight exige `min_interval_seconds >= 3.0`. Las tres series se
 borran y se relanzan desde cero. 38 pruebas offline.
+
+## 2026-12-16 — cap 512: truncado masivo de respuestas visibles, Amendment 3
+
+Con el razonamiento desactivado y el tope en 512, la generación iba sin errores (glm5.3 terminó
+288/288 completas) pero las respuestas se cortaban: 38 % de las llamadas de qwen3.8-flash
+(70 % de sus conversaciones con algún turno truncado), 16 % de deepseek (30 %) y 15 % de glm5.3
+(28 %).
+
+Sonda: cuatro turnos truncados por modelo, reenviados con tope 4096, terminaron solos entre 546 y
+796 tokens. **Sin juicios ni puntuaciones.**
+
+Acción (`AMENDMENT-3.md`, manifiesto v1.5.3, hash `bdde0427…`): tope 2048 para todos los brazos;
+se reinician las tres series desde cero. 44 pruebas offline.

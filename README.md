@@ -18,7 +18,8 @@ A corrected scenario-cluster analysis finds higher average LLM scores for identi
 - [Corrected legacy analysis](experiments/v1.5/LEGACY-REANALYSIS.md): exact denominators, clustered intervals and input hashes.
 - [v1.5 protocol](experiments/v1.5/PROTOCOL.md): falsifiable 2×2 study, controls, randomization, pressure/transfer and blind adjudication.
 - [Amendment 1](experiments/v1.5/AMENDMENT-1.md) (v1.5.1, 2026-12-15): model identity without snapshots, token balance via provider usage, reasoning-token budget.
-- [Amendment 2](experiments/v1.5/AMENDMENT-2.md) (v1.5.2, 2026-12-16): hidden reasoning disabled for every arm (`enable_thinking: false`), output cap 512.
+- [Amendment 2](experiments/v1.5/AMENDMENT-2.md) (v1.5.2, 2026-12-16): hidden reasoning disabled for every arm (`enable_thinking: false`).
+- [Amendment 3](experiments/v1.5/AMENDMENT-3.md) (v1.5.3, 2026-12-16): output cap 2048 — at 512, 70% of qwen conversations had a truncated turn.
 - [Reproducibility](experiments/v1.5/README.md): Python 3.10+, standard library, offline.
 - [Practical template](SOUL-template.md): optional prompting aid, not a safety guarantee.
 - [Change report](docs/V1.5-CHANGE-REPORT.md): completed work and remaining limitations.
